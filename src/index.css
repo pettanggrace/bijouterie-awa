@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
+
+@theme {
+  --font-sans: "Figtree Variable", Arial, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --color-nuit: #3a1266;
+  --color-prune: #5a2196;
+  --color-violet: #7a35c2;
+  --color-lilas: #f6f0fd;
+  --color-encre: #1d1030;
+  --color-or: #e3ae45;
+  --color-or-clair: #f8dc8e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: #fdfbff;
+    color: var(--color-encre);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-or);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .trait-dore {
+    height: 3px;
+    border-radius: 100%;
+    background: linear-gradient(90deg, transparent, var(--color-or) 35%, var(--color-or-clair) 65%, transparent);
+  }
+
+  .fond-violet {
+    background: linear-gradient(100deg, var(--color-nuit), var(--color-prune) 55%, var(--color-nuit));
+  }
+
+  .bouton-or {
+    background: linear-gradient(100deg, #d99c30, var(--color-or-clair) 50%, #dda238);
+    color: var(--color-encre);
+    transition: filter 0.2s;
+  }
+
+  .bouton-or:hover {
+    filter: brightness(1.08);
+  }
+
+  .bouton-violet {
+    background: linear-gradient(100deg, var(--color-prune), var(--color-violet));
+    color: white;
+    transition: filter 0.2s;
+  }
+
+  .bouton-violet:hover {
+    filter: brightness(1.25);
+  }
+
+  .curseur-prix {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    appearance: none;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .curseur-prix::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-violet);
+    cursor: pointer;
+  }
+
+  .curseur-prix::-moz-range-thumb {
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-violet);
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
